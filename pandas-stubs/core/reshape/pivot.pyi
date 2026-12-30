@@ -100,8 +100,8 @@ def pivot_table(
 def pivot(
     data: DataFrame,
     *,
+    columns: _NonIterableHashable | Sequence[Hashable],
     index: _NonIterableHashable | Sequence[Hashable] = ...,
-    columns: _NonIterableHashable | Sequence[Hashable] = ...,
     values: _NonIterableHashable | Sequence[Hashable] = ...,
 ) -> DataFrame: ...
 @overload

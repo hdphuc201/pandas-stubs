@@ -2090,6 +2090,10 @@ def test_pivot_extended() -> None:
         pd.DataFrame,
     )
 
+    if TYPE_CHECKING_INVALID_USAGE:
+        # columns is required
+        pd.pivot(df, index="col1", values="col2")  # type: ignore[call-arg] # pyright: ignore[reportCallIssue] # pyrefly: ignore[missing-argument] # ty: ignore[missing-argument]
+
 
 def test_pivot_table() -> None:
     df = pd.DataFrame(
